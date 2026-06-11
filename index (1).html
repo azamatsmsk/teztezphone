@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ЖылдамФикс — Выездной ремонт телефонов по Казахстану</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#C0272D;
+  --gold:#D4A017;
+  --gold-light:#F0CB6A;
+  --gold-pale:#FBF0D3;
+  --dark:#16100A;
+  --dark2:#211608;
+  --cream:#FDF7ED;
+  --brown:#5C3D1E;
+  --muted:#7A6B58;
+  --border:rgba(212,160,23,0.28);
+  --r:12px;--rs:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden}
+
+/* ════════ INLINE SVG ORNAMENT HELPERS ════════ */
+.orn-band{width:100%;overflow:hidden;line-height:0;display:block}
+.orn-band svg{display:block;width:100%}
+
+/* ════════ NAVBAR ════════ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(22,16,10,0.96);backdrop-filter:blur(14px);
+  height:66px;padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-emblem{width:38px;height:38px;background:var(--red);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;border:1.5px solid rgba(212,160,23,0.4)}
+.nav-logo-name{color:#fff;font-weight:800;font-size:17px;line-height:1.1}
+.nav-logo-name span{color:var(--gold-light)}
+.nav-logo-sub{color:rgba(255,255,255,0.38);font-size:9.5px;text-transform:uppercase;letter-spacing:1.5px}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{color:rgba(255,255,255,0.65);text-decoration:none;font-size:13.5px;font-weight:500;transition:color .18s}
+.nav-links a:hover{color:var(--gold-light)}
+.nav-cta{background:var(--red);color:#fff;padding:9px 20px;border-radius:var(--rs);font-size:13.5px;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:background .18s;white-space:nowrap}
+.nav-cta:hover{background:#a01e23}
+@media(max-width:800px){.nav-links{display:none}.nav-cta{display:none}}
+
+/* ════════ HERO ════════ */
+.hero{
+  min-height:100vh;
+  background:radial-gradient(ellipse 80% 60% at 80% 40%, #3a1500 0%, #1e0c02 50%, #100800 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;
+  padding:100px 5% 60px;
+}
+.hero-content{position:relative;z-index:3;max-width:620px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(212,160,23,0.13);border:1px solid rgba(212,160,23,0.38);
+  border-radius:100px;padding:6px 16px;margin-bottom:26px;
+  font-size:12.5px;color:var(--gold-light);font-weight:500;
+}
+.hero-dot{width:6px;height:6px;background:var(--gold-light);border-radius:50%;animation:hpulse 2s infinite}
+@keyframes hpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(1.5)}}
+.hero h1{font-size:clamp(34px,4.8vw,60px);font-weight:800;color:#fff;line-height:1.08;margin-bottom:18px;letter-spacing:-1.5px}
+.hero h1 em{font-style:normal;color:var(--gold-light)}
+.hero-sub{font-size:17px;color:rgba(255,255,255,0.6);line-height:1.65;margin-bottom:34px;max-width:500px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:44px}
+.btn-red{background:var(--red);color:#fff;padding:13px 26px;border-radius:var(--rs);font-size:15px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;transition:background .18s,transform .12s}
+.btn-red:hover{background:#a01e23;transform:translateY(-1px)}
+.btn-gold{background:transparent;color:var(--gold-light);padding:13px 26px;border-radius:var(--rs);font-size:15px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(212,160,23,0.55);transition:background .18s}
+.btn-gold:hover{background:rgba(212,160,23,0.1)}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.09);padding-top:28px}
+.hstat-num{font-size:26px;font-weight:800;color:var(--gold-light)}
+.hstat-lbl{font-size:12px;color:rgba(255,255,255,0.4);margin-top:2px}
+
+/* ════════ SECTIONS ════════ */
+section{padding:80px 5%}
+.eyebrow{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--red);margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:'';width:22px;height:2px;background:var(--red);flex-shrink:0}
+.sec-title{font-size:clamp(26px,3.2vw,40px);font-weight:800;color:var(--dark);line-height:1.12;margin-bottom:14px}
+.sec-sub{font-size:16px;color:var(--muted);line-height:1.65;max-width:520px}
+
+/* ════════ DEVICES ════════ */
+.devices{background:#fff}
+.devices .eyebrow{justify-content:center}.devices .eyebrow::before{display:none}
+.devices-head{text-align:center;margin-bottom:48px}
+.devices-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:14px;max-width:960px;margin:0 auto}
+.dev-card{
+  background:var(--cream);border:1px solid var(--border);border-radius:var(--r);
+  padding:26px 14px;text-align:center;cursor:default;position:relative;overflow:hidden;
+  transition:border-color .2s,transform .2s,box-shadow .2s;
+}
+.dev-card:hover{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 10px 28px rgba(212,160,23,0.14)}
+.dev-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--red);transform:scaleX(0);transition:transform .22s}
+.dev-card:hover::after{transform:scaleX(1)}
+.dev-icon{font-size:34px;margin-bottom:10px}
+.dev-name{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:3px}
+.dev-sub{font-size:11.5px;color:var(--muted)}
+
+/* ════════ HOW ════════ */
+.how{background:var(--cream);position:relative;overflow:hidden}
+.how-layout{display:grid;grid-template-columns:1fr 1.8fr;gap:60px;align-items:start}
+@media(max-width:768px){.how-layout{grid-template-columns:1fr}}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid var(--border)}
+.step:last-child{border-bottom:none}
+.step-num{width:42px;height:42px;border-radius:50%;background:var(--dark);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex-shrink:0;border:2px solid rgba(212,160,23,0.5)}
+.step-title{font-size:15px;font-weight:700;color:var(--dark);margin-bottom:5px}
+.step-body{font-size:13.5px;color:var(--muted);line-height:1.6}
+
+/* ════════ WHY ════════ */
+.why{background:var(--dark);position:relative;overflow:hidden}
+.why .eyebrow{color:var(--gold-light)}.why .eyebrow::before{background:var(--gold-light)}
+.why .sec-title{color:#fff}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:44px}
+.why-card{background:rgba(255,255,255,0.04);border:1px solid rgba(212,160,23,0.18);border-radius:var(--r);padding:26px 22px;transition:border-color .2s,background .2s}
+.why-card:hover{border-color:rgba(212,160,23,0.55);background:rgba(212,160,23,0.05)}
+.why-icon{width:46px;height:46px;background:rgba(192,39,45,0.18);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;border:1px solid rgba(192,39,45,0.28)}
+.why-title{font-size:16px;font-weight:700;color:#fff;margin-bottom:7px}
+.why-body{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.65}
+
+/* ════════ REVIEWS ════════ */
+.reviews{background:#fff;position:relative;overflow:hidden}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:18px;margin-top:44px}
+.rev-card{background:var(--cream);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.rev-stars{color:var(--gold);font-size:15px;margin-bottom:12px}
+.rev-text{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:16px;font-style:italic}
+.rev-author{display:flex;align-items:center;gap:11px}
+.rev-avatar{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0}
+.rev-name{font-size:13.5px;font-weight:700;color:var(--dark)}
+.rev-city{font-size:11.5px;color:var(--muted)}
+
+/* ════════ QUOTE ════════ */
+.quote{background:var(--cream);position:relative;overflow:hidden}
+.quote-layout{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:768px){.quote-layout{grid-template-columns:1fr}}
+.form-wrap{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:30px}
+.form-wrap-title{font-size:20px;font-weight:800;color:var(--dark);margin-bottom:5px}
+.form-wrap-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+.fg{margin-bottom:15px}
+.flabel{display:block;font-size:12.5px;font-weight:700;color:var(--dark);margin-bottom:5px;text-transform:uppercase;letter-spacing:.5px}
+.fc{width:100%;padding:10px 13px;background:var(--cream);border:1px solid rgba(92,61,30,0.22);border-radius:var(--rs);font-size:14.5px;font-family:inherit;color:var(--dark);transition:border-color .18s;outline:none}
+.fc:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,160,23,0.12)}
+.fc::placeholder{color:rgba(92,61,30,0.38)}
+select.fc{appearance:none;background-image:url("data:image/svg+xml,%3Csvg width='12' height='7' viewBox='0 0 12 7' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235C3D1E' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+.fsub{width:100%;background:var(--red);color:#fff;border:none;padding:13px;border-radius:var(--rs);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:background .18s;margin-top:6px;letter-spacing:.3px}
+.fsub:hover{background:#a01e23}
+.trust{margin-top:20px;display:flex;gap:10px;flex-wrap:wrap}
+.tbadge{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted)}
+.price-block{background:var(--dark);border-radius:var(--r);padding:26px;margin-bottom:18px;position:relative;overflow:hidden}
+.price-head{font-size:11px;color:var(--gold-light);font-weight:700;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.07)}
+.price-row:last-child{border-bottom:none}
+.price-lbl{font-size:13px;color:rgba(255,255,255,0.65)}
+.price-val{font-size:14px;font-weight:700;color:#fff}
+.price-note{font-size:11.5px;color:rgba(255,255,255,0.32);margin-top:12px}
+.areas-title{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:10px}
+.areas-wrap{display:flex;flex-wrap:wrap;gap:7px}
+.area-pill{background:var(--gold-pale);color:var(--brown);padding:4px 13px;border-radius:100px;font-size:12.5px;font-weight:600;border:1px solid rgba(212,160,23,0.35)}
+.form-success{display:none;text-align:center;padding:36px 20px}
+.fs-icon{font-size:52px;margin-bottom:10px}
+.fs-title{font-size:20px;font-weight:800;color:var(--dark);margin-bottom:7px}
+.fs-sub{font-size:14px;color:var(--muted);margin-bottom:20px}
+
+/* ════════ CTA STRIP ════════ */
+.cta-strip{background:var(--red);padding:40px 5%;text-align:center;position:relative;overflow:hidden}
+.cta-strip h2{font-size:clamp(20px,2.8vw,32px);font-weight:800;color:#fff;margin-bottom:8px}
+.cta-strip p{color:rgba(255,255,255,0.78);font-size:15px;margin-bottom:22px}
+.cta-strip a{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--red);padding:13px 28px;border-radius:var(--rs);font-size:17px;font-weight:800;text-decoration:none;transition:transform .18s}
+.cta-strip a:hover{transform:scale(1.03)}
+
+/* ════════ FOOTER ════════ */
+footer{background:var(--dark);padding:52px 5% 28px;position:relative;overflow:hidden}
+.foot-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,0.07);margin-bottom:28px}
+@media(max-width:760px){.foot-top{grid-template-columns:1fr 1fr}}
+.foot-logo{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.foot-logo-icon{width:34px;height:34px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.foot-logo-name{color:#fff;font-weight:800;font-size:16px}
+.foot-logo-name span{color:var(--gold-light)}
+.foot-desc{font-size:12.5px;color:rgba(255,255,255,0.35);line-height:1.7;max-width:240px}
+.foot-col-title{font-size:11px;color:var(--gold);font-weight:700;text-transform:uppercase;letter-spacing:1.8px;margin-bottom:12px}
+.foot-links{list-style:none}
+.foot-links li+li{margin-top:7px}
+.foot-links a{color:rgba(255,255,255,0.4);text-decoration:none;font-size:13px;transition:color .18s}
+.foot-links a:hover{color:var(--gold-light)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot-copy{font-size:11.5px;color:rgba(255,255,255,0.22)}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════ NAVBAR ════════════════════════════════ -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-emblem">🔧</div>
+    <div>
+      <div class="nav-logo-name">Жылдам<span>Фикс</span></div>
+      <div class="nav-logo-sub">Выездной ремонт</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#how">Как работает</a></li>
+    <li><a href="#why">Почему мы</a></li>
+    <li><a href="#quote">Заявка</a></li>
+    <li><a href="#tracking" style="color:var(--gold-light);font-weight:700">📦 Мой заказ</a></li>
+  </ul>
+  <a href="tel:+77001234567" class="nav-cta">📞 Позвонить</a>
+</nav>
+
+
+<!-- ════════════════════════════════ HERO ════════════════════════════════ -->
+<section class="hero" id="home">
+
+  <!-- Kazakhstani ornament: large shanyrak (yurt crown circle) top-right -->
+  <svg style="position:absolute;top:-40px;right:-60px;opacity:.13;pointer-events:none" width="520" height="520" viewBox="0 0 520 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="260" cy="260" r="240" stroke="#D4A017" stroke-width="1.2"/>
+    <circle cx="260" cy="260" r="180" stroke="#D4A017" stroke-width="0.8"/>
+    <circle cx="260" cy="260" r="120" stroke="#D4A017" stroke-width="0.8"/>
+    <circle cx="260" cy="260" r="60" stroke="#D4A017" stroke-width="1.2"/>
+    <!-- shanyrak spokes - the crown of the yurt -->
+    <line x1="260" y1="20" x2="260" y2="500" stroke="#D4A017" stroke-width="0.7"/>
+    <line x1="20" y1="260" x2="500" y2="260" stroke="#D4A017" stroke-width="0.7"/>
+    <line x1="90" y1="90" x2="430" y2="430" stroke="#D4A017" stroke-width="0.7"/>
+    <line x1="430" y1="90" x2="90" y2="430" stroke="#D4A017" stroke-width="0.7"/>
+    <line x1="173" y1="27" x2="347" y2="493" stroke="#D4A017" stroke-width="0.5"/>
+    <line x1="347" y1="27" x2="173" y2="493" stroke="#D4A017" stroke-width="0.5"/>
+    <line x1="27" y1="173" x2="493" y2="347" stroke="#D4A017" stroke-width="0.5"/>
+    <line x1="27" y1="347" x2="493" y2="173" stroke="#D4A017" stroke-width="0.5"/>
+    <!-- 8-pointed star in center -->
+    <path d="M260 200 L272 248 L320 260 L272 272 L260 320 L248 272 L200 260 L248 248 Z" stroke="#D4A017" stroke-width="1" fill="none"/>
+    <!-- Corner qoshqar (ram horn) motifs -->
+    <path d="M80 80 Q80 100 100 100 Q80 100 80 120 Q80 100 60 100 Q80 100 80 80Z" stroke="#D4A017" stroke-width="1.2" fill="none"/>
+    <path d="M440 80 Q440 100 420 100 Q440 100 440 120 Q440 100 460 100 Q440 100 440 80Z" stroke="#D4A017" stroke-width="1.2" fill="none"/>
+    <path d="M80 440 Q80 420 100 420 Q80 420 80 400 Q80 420 60 420 Q80 420 80 440Z" stroke="#D4A017" stroke-width="1.2" fill="none"/>
+    <path d="M440 440 Q440 420 420 420 Q440 420 440 400 Q440 420 460 420 Q440 420 440 440Z" stroke="#D4A017" stroke-width="1.2" fill="none"/>
+  </svg>
+
+  <!-- Small star cluster bottom left -->
+  <svg style="position:absolute;bottom:40px;left:3%;opacity:.18;pointer-events:none" width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M100 40 L112 88 L160 100 L112 112 L100 160 L88 112 L40 100 L88 88 Z" stroke="#D4A017" stroke-width="1.2" fill="none"/>
+    <path d="M100 60 L108 88 L136 96 L108 104 L100 132 L92 104 L64 96 L92 88 Z" stroke="#D4A017" stroke-width="0.8" fill="none"/>
+    <circle cx="100" cy="100" r="12" stroke="#D4A017" stroke-width="1"/>
+    <circle cx="100" cy="100" r="4" fill="#D4A017" opacity=".5"/>
+  </svg>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-dot"></div>
+      Работаем по всему Казахстану
+    </div>
+    <h1>Ремонт телефона<br/><em>прямо у вас дома</em></h1>
+    <p class="hero-sub">Мастер приедет куда вам удобно — домой, в офис или кафе. Ремонт за 30–60 минут на месте. Гарантия на все работы.</p>
+    <div class="hero-btns">
+      <a href="#quote" class="btn-red">📋 Оставить заявку</a>
+      <a href="tel:+77001234567" class="btn-gold">📞 +7 700 123 45 67</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hstat-num">12 000+</div><div class="hstat-lbl">ремонтов выполнено</div></div>
+      <div><div class="hstat-num">16</div><div class="hstat-lbl">городов Казахстана</div></div>
+      <div><div class="hstat-num">98%</div><div class="hstat-lbl">довольных клиентов</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ORNAMENT BAND 1 — қошқармүйіз (ram horns) top border ════ -->
+<div class="orn-band">
+<svg viewBox="0 0 1440 48" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="48" fill="#16100A"/>
+  <!-- repeating qoshqar (ram horn) border band -->
+  <g fill="none" stroke="#D4A017" stroke-width="1.2">
+    <!-- repeat unit: one ram-horn motif every 72px -->
+    <g id="rh">
+      <!-- left spiral horn -->
+      <path d="M0 24 Q0 10 10 10 Q20 10 20 20 Q20 28 12 28 Q6 28 6 22 Q6 17 11 17"/>
+      <!-- right spiral horn (mirrored) -->
+      <path d="M72 24 Q72 10 62 10 Q52 10 52 20 Q52 28 60 28 Q66 28 66 22 Q66 17 61 17"/>
+      <!-- center diamond -->
+      <path d="M36 14 L42 24 L36 34 L30 24 Z"/>
+      <line x1="36" y1="14" x2="36" y2="10"/>
+      <line x1="36" y1="34" x2="36" y2="38"/>
+    </g>
+    <use href="#rh" x="72"/>
+    <use href="#rh" x="144"/>
+    <use href="#rh" x="216"/>
+    <use href="#rh" x="288"/>
+    <use href="#rh" x="360"/>
+    <use href="#rh" x="432"/>
+    <use href="#rh" x="504"/>
+    <use href="#rh" x="576"/>
+    <use href="#rh" x="648"/>
+    <use href="#rh" x="720"/>
+    <use href="#rh" x="792"/>
+    <use href="#rh" x="864"/>
+    <use href="#rh" x="936"/>
+    <use href="#rh" x="1008"/>
+    <use href="#rh" x="1080"/>
+    <use href="#rh" x="1152"/>
+    <use href="#rh" x="1224"/>
+    <use href="#rh" x="1296"/>
+    <use href="#rh" x="1368"/>
+    <!-- top & bottom lines -->
+    <line x1="0" y1="4" x2="1440" y2="4" stroke-width=".6" opacity=".5"/>
+    <line x1="0" y1="44" x2="1440" y2="44" stroke-width=".6" opacity=".5"/>
+  </g>
+</svg>
+</div>
+
+
+<!-- ════════════════════════════════ DEVICES ════════════════════════════════ -->
+<section class="devices" id="services">
+  <!-- Subtle tiled ornament background -->
+  <div style="position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background-image:url('data:image/svg+xml,%3Csvg width%3D%2272%22 height%3D%2272%22 viewBox%3D%220 0 72 72%22 xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cg fill%3D%22none%22 stroke%3D%22%23D4A017%22 stroke-width%3D%220.4%22 opacity%3D%220.15%22%3E%3Cpath d%3D%22M36 4L68 36L36 68L4 36Z%22/%3E%3Cpath d%3D%22M36 16L56 36L36 56L16 36Z%22/%3E%3Ccircle cx%3D%2236%22 cy%3D%2236%22 r%3D%226%22/%3E%3Cline x1%3D%2236%22 y1%3D%224%22 x2%3D%2236%22 y2%3D%2216%22/%3E%3Cline x1%3D%2268%22 y1%3D%2236%22 x2%3D%2256%22 y2%3D%2236%22/%3E%3Cline x1%3D%2236%22 y1%3D%2268%22 x2%3D%2236%22 y2%3D%2256%22/%3E%3Cline x1%3D%224%22 y1%3D%2236%22 x2%3D%2216%22 y2%3D%2236%22/%3E%3C/g%3E%3C/svg%3E');pointer-events:none;opacity:.5"></div>
+    <div style="position:relative;z-index:1">
+      <div class="devices-head">
+        <div class="eyebrow" style="justify-content:center;"><span>Что мы чиним</span></div>
+        <h2 class="sec-title" style="text-align:center">Ремонт любой техники</h2>
+        <p class="sec-sub" style="margin:0 auto;text-align:center">Мастера с профессиональным оборудованием и оригинальными запчастями</p>
+      </div>
+      <div class="devices-grid">
+        <div class="dev-card"><div class="dev-icon">📱</div><div class="dev-name">iPhone</div><div class="dev-sub">Все модели</div></div>
+        <div class="dev-card"><div class="dev-icon">📲</div><div class="dev-name">Android</div><div class="dev-sub">Samsung, Xiaomi…</div></div>
+        <div class="dev-card"><div class="dev-icon">💻</div><div class="dev-name">Ноутбуки</div><div class="dev-sub">Windows & Mac</div></div>
+        <div class="dev-card"><div class="dev-icon">🖥️</div><div class="dev-name">Планшеты</div><div class="dev-sub">iPad, Galaxy Tab</div></div>
+        <div class="dev-card"><div class="dev-icon">🎮</div><div class="dev-name">Консоли</div><div class="dev-sub">PS5, Xbox, Switch</div></div>
+        <div class="dev-card"><div class="dev-icon">⌚</div><div class="dev-name">Смарт-часы</div><div class="dev-sub">Apple Watch…</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ORNAMENT BAND 2 — кілем (carpet) zigzag ════ -->
+<div class="orn-band">
+<svg viewBox="0 0 1440 56" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="56" fill="#1e0c02"/>
+  <g fill="none" stroke="#D4A017">
+    <!-- outer lines -->
+    <line x1="0" y1="5" x2="1440" y2="5" stroke-width=".6" opacity=".4"/>
+    <line x1="0" y1="51" x2="1440" y2="51" stroke-width=".6" opacity=".4"/>
+    <!-- inner lines -->
+    <line x1="0" y1="11" x2="1440" y2="11" stroke-width=".5" opacity=".25"/>
+    <line x1="0" y1="45" x2="1440" y2="45" stroke-width=".5" opacity=".25"/>
+    <!-- kelem zigzag / stepped diamond row -->
+    <polyline points="0,28 18,12 36,28 54,12 72,28 90,12 108,28 126,12 144,28 162,12 180,28 198,12 216,28 234,12 252,28 270,12 288,28 306,12 324,28 342,12 360,28 378,12 396,28 414,12 432,28 450,12 468,28 486,12 504,28 522,12 540,28 558,12 576,28 594,12 612,28 630,12 648,28 666,12 684,28 702,12 720,28 738,12 756,28 774,12 792,28 810,12 828,28 846,12 864,28 882,12 900,28 918,12 936,28 954,12 972,28 990,12 1008,28 1026,12 1044,28 1062,12 1080,28 1098,12 1116,28 1134,12 1152,28 1170,12 1188,28 1206,12 1224,28 1242,12 1260,28 1278,12 1296,28 1314,12 1332,28 1350,12 1368,28 1386,12 1404,28 1422,12 1440,28" stroke-width="1.4"/>
+    <polyline points="0,28 18,44 36,28 54,44 72,28 90,44 108,28 126,44 144,28 162,44 180,28 198,44 216,28 234,44 252,28 270,44 288,28 306,44 324,28 342,44 360,28 378,44 396,28 414,44 432,28 450,44 468,28 486,44 504,28 522,44 540,28 558,44 576,28 594,44 612,28 630,44 648,28 666,44 684,28 702,44 720,28 738,44 756,28 774,44 792,28 810,44 828,28 846,44 864,28 882,44 900,28 918,44 936,28 954,44 972,28 990,44 1008,28 1026,44 1044,28 1062,44 1080,28 1098,44 1116,28 1134,44 1152,28 1170,44 1188,28 1206,44 1224,28 1242,44 1260,28 1278,44 1296,28 1314,44 1332,28 1350,44 1368,28 1386,44 1404,28 1422,44 1440,28" stroke-width="1.4"/>
+    <!-- dots at peaks -->
+    <g fill="#D4A017" opacity=".7">
+      <circle cx="18" cy="12" r="2"/><circle cx="54" cy="12" r="2"/><circle cx="90" cy="12" r="2"/>
+      <circle cx="126" cy="12" r="2"/><circle cx="162" cy="12" r="2"/><circle cx="198" cy="12" r="2"/>
+      <circle cx="234" cy="12" r="2"/><circle cx="270" cy="12" r="2"/><circle cx="306" cy="12" r="2"/>
+      <circle cx="342" cy="12" r="2"/><circle cx="378" cy="12" r="2"/><circle cx="414" cy="12" r="2"/>
+      <circle cx="450" cy="12" r="2"/><circle cx="486" cy="12" r="2"/><circle cx="522" cy="12" r="2"/>
+      <circle cx="558" cy="12" r="2"/><circle cx="594" cy="12" r="2"/><circle cx="630" cy="12" r="2"/>
+      <circle cx="666" cy="12" r="2"/><circle cx="702" cy="12" r="2"/><circle cx="738" cy="12" r="2"/>
+      <circle cx="774" cy="12" r="2"/><circle cx="810" cy="12" r="2"/><circle cx="846" cy="12" r="2"/>
+      <circle cx="882" cy="12" r="2"/><circle cx="918" cy="12" r="2"/><circle cx="954" cy="12" r="2"/>
+      <circle cx="990" cy="12" r="2"/><circle cx="1026" cy="12" r="2"/><circle cx="1062" cy="12" r="2"/>
+      <circle cx="1098" cy="12" r="2"/><circle cx="1134" cy="12" r="2"/><circle cx="1170" cy="12" r="2"/>
+      <circle cx="1206" cy="12" r="2"/><circle cx="1242" cy="12" r="2"/><circle cx="1278" cy="12" r="2"/>
+      <circle cx="1314" cy="12" r="2"/><circle cx="1350" cy="12" r="2"/><circle cx="1386" cy="12" r="2"/>
+      <circle cx="1422" cy="12" r="2"/>
+      <!-- bottom peaks -->
+      <circle cx="18" cy="44" r="2"/><circle cx="54" cy="44" r="2"/><circle cx="90" cy="44" r="2"/>
+      <circle cx="126" cy="44" r="2"/><circle cx="162" cy="44" r="2"/><circle cx="198" cy="44" r="2"/>
+      <circle cx="234" cy="44" r="2"/><circle cx="270" cy="44" r="2"/><circle cx="306" cy="44" r="2"/>
+      <circle cx="342" cy="44" r="2"/><circle cx="378" cy="44" r="2"/><circle cx="414" cy="44" r="2"/>
+      <circle cx="450" cy="44" r="2"/><circle cx="486" cy="44" r="2"/><circle cx="522" cy="44" r="2"/>
+      <circle cx="558" cy="44" r="2"/><circle cx="594" cy="44" r="2"/><circle cx="630" cy="44" r="2"/>
+      <circle cx="666" cy="44" r="2"/><circle cx="702" cy="44" r="2"/><circle cx="738" cy="44" r="2"/>
+      <circle cx="774" cy="44" r="2"/><circle cx="810" cy="44" r="2"/><circle cx="846" cy="44" r="2"/>
+      <circle cx="882" cy="44" r="2"/><circle cx="918" cy="44" r="2"/><circle cx="954" cy="44" r="2"/>
+      <circle cx="990" cy="44" r="2"/><circle cx="1026" cy="44" r="2"/><circle cx="1062" cy="44" r="2"/>
+      <circle cx="1098" cy="44" r="2"/><circle cx="1134" cy="44" r="2"/><circle cx="1170" cy="44" r="2"/>
+      <circle cx="1206" cy="44" r="2"/><circle cx="1242" cy="44" r="2"/><circle cx="1278" cy="44" r="2"/>
+      <circle cx="1314" cy="44" r="2"/><circle cx="1350" cy="44" r="2"/><circle cx="1386" cy="44" r="2"/>
+      <circle cx="1422" cy="44" r="2"/>
+    </g>
+  </g>
+</svg>
+</div>
+
+
+<!-- ════════════════════════════════ HOW IT WORKS ════════════════════════════════ -->
+<section class="how" id="how">
+  <!-- background tiled ornament: small 8-pointed stars -->
+  <div style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+    <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="starPat" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
+          <!-- 8-pointed star -->
+          <path d="M40 22 L43 37 L58 40 L43 43 L40 58 L37 43 L22 40 L37 37 Z" fill="none" stroke="#D4A017" stroke-width="0.6" opacity="0.2"/>
+          <!-- small diamond at corners -->
+          <path d="M10 10 L13 10 L10 13 L7 10Z" fill="#D4A017" opacity="0.12"/>
+          <path d="M70 10 L73 10 L70 13 L67 10Z" fill="#D4A017" opacity="0.12"/>
+          <path d="M10 70 L13 70 L10 73 L7 70Z" fill="#D4A017" opacity="0.12"/>
+          <path d="M70 70 L73 70 L70 73 L67 70Z" fill="#D4A017" opacity="0.12"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#starPat)"/>
+    </svg>
+  </div>
+
+  <!-- Shanyrak circle decoration left side -->
+  <svg style="position:absolute;left:-80px;top:50%;transform:translateY(-50%);opacity:.08;pointer-events:none" width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="160" cy="160" r="150" stroke="#D4A017" stroke-width="1"/>
+    <circle cx="160" cy="160" r="110" stroke="#D4A017" stroke-width=".7"/>
+    <circle cx="160" cy="160" r="70" stroke="#D4A017" stroke-width=".7"/>
+    <circle cx="160" cy="160" r="30" stroke="#D4A017" stroke-width="1"/>
+    <line x1="160" y1="10" x2="160" y2="310" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="10" y1="160" x2="310" y2="160" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="54" y1="54" x2="266" y2="266" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="266" y1="54" x2="54" y2="266" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="110" y1="15" x2="210" y2="305" stroke="#D4A017" stroke-width=".4"/>
+    <line x1="210" y1="15" x2="110" y2="305" stroke="#D4A017" stroke-width=".4"/>
+    <line x1="15" y1="110" x2="305" y2="210" stroke="#D4A017" stroke-width=".4"/>
+    <line x1="15" y1="210" x2="305" y2="110" stroke="#D4A017" stroke-width=".4"/>
+  </svg>
+
+  <div class="how-layout" style="position:relative;z-index:1">
+    <div>
+      <div class="eyebrow">Просто и быстро</div>
+      <h2 class="sec-title">Как это<br/>работает</h2>
+      <p class="sec-sub">Получить ремонт телефона проще, чем заказать такси.</p>
+      <div style="margin-top:28px;padding:20px 22px;background:var(--gold-pale);border-radius:var(--r);border-left:4px solid var(--red);position:relative;overflow:hidden">
+        <!-- small ornament inside box -->
+        <svg style="position:absolute;right:10px;top:50%;transform:translateY(-50%);opacity:.15" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M30 6 L36 24 L54 30 L36 36 L30 54 L24 36 L6 30 L24 24 Z" stroke="#D4A017" stroke-width="1.2" fill="none"/>
+          <circle cx="30" cy="30" r="6" stroke="#D4A017" stroke-width="1" fill="none"/>
+        </svg>
+        <div style="font-size:12px;font-weight:700;color:var(--brown);margin-bottom:5px;text-transform:uppercase;letter-spacing:1px">⏱ Среднее время</div>
+        <div style="font-size:26px;font-weight:800;color:var(--dark)">30–60 минут</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:3px">прямо на месте, без отдачи на дни</div>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div><div class="step-title">Оставьте заявку онлайн</div><div class="step-body">Заполните форму или позвоните. Укажите устройство, проблему и удобное время — займёт 2 минуты.</div></div></div>
+      <div class="step"><div class="step-num">2</div><div><div class="step-title">Мастер приедет к вам</div><div class="step-body">Специалист приедет домой, в офис или кафе в назначенное время. Никаких очередей.</div></div></div>
+      <div class="step"><div class="step-num">3</div><div><div class="step-title">Ремонт на месте</div><div class="step-body">Диагностика и починка прямо при вас. Оригинальные запчасти, профессиональный инструмент.</div></div></div>
+      <div class="step"><div class="step-num">4</div><div><div class="step-title">Готово — пользуйтесь!</div><div class="step-body">Проверьте устройство, оплатите удобным способом. Kaspi Pay, карта или наличные.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ORNAMENT BAND 3 — stepped diamond (traditional koshkar) ════ -->
+<div class="orn-band">
+<svg viewBox="0 0 1440 52" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="52" fill="#16100A"/>
+  <line x1="0" y1="4" x2="1440" y2="4" stroke="#D4A017" stroke-width=".5" opacity=".35"/>
+  <line x1="0" y1="48" x2="1440" y2="48" stroke="#D4A017" stroke-width=".5" opacity=".35"/>
+  <!-- stepped / meander pattern -->
+  <polyline fill="none" stroke="#D4A017" stroke-width="1.1"
+    points="0,26
+      8,26 8,14 20,14 20,26 28,26 28,14 40,14 40,26
+      48,26 48,14 60,14 60,26 68,26 68,14 80,14 80,26
+      88,26 88,38 100,38 100,26 108,26 108,38 120,38 120,26
+      128,26 128,38 140,38 140,26 148,26 148,38 160,38 160,26
+      168,26 168,14 180,14 180,26 188,26 188,14 200,14 200,26
+      208,26 208,14 220,14 220,26 228,26 228,14 240,14 240,26
+      248,26 248,38 260,38 260,26 268,26 268,38 280,38 280,26
+      288,26 288,38 300,38 300,26 308,26 308,38 320,38 320,26
+      328,26 328,14 340,14 340,26 348,26 348,14 360,14 360,26
+      368,26 368,14 380,14 380,26 388,26 388,14 400,14 400,26
+      408,26 408,38 420,38 420,26 428,26 428,38 440,38 440,26
+      448,26 448,38 460,38 460,26 468,26 468,38 480,38 480,26
+      488,26 488,14 500,14 500,26 508,26 508,14 520,14 520,26
+      528,26 528,14 540,14 540,26 548,26 548,14 560,14 560,26
+      568,26 568,38 580,38 580,26 588,26 588,38 600,38 600,26
+      608,26 608,38 620,38 620,26 628,26 628,38 640,38 640,26
+      648,26 648,14 660,14 660,26 668,26 668,14 680,14 680,26
+      688,26 688,14 700,14 700,26 708,26 708,14 720,14 720,26
+      728,26 728,38 740,38 740,26 748,26 748,38 760,38 760,26
+      768,26 768,38 780,38 780,26 788,26 788,38 800,38 800,26
+      808,26 808,14 820,14 820,26 828,26 828,14 840,14 840,26
+      848,26 848,14 860,14 860,26 868,26 868,14 880,14 880,26
+      888,26 888,38 900,38 900,26 908,26 908,38 920,38 920,26
+      928,26 928,38 940,38 940,26 948,26 948,38 960,38 960,26
+      968,26 968,14 980,14 980,26 988,26 988,14 1000,14 1000,26
+      1008,26 1008,14 1020,14 1020,26 1028,26 1028,14 1040,14 1040,26
+      1048,26 1048,38 1060,38 1060,26 1068,26 1068,38 1080,38 1080,26
+      1088,26 1088,38 1100,38 1100,26 1108,26 1108,38 1120,38 1120,26
+      1128,26 1128,14 1140,14 1140,26 1148,26 1148,14 1160,14 1160,26
+      1168,26 1168,14 1180,14 1180,26 1188,26 1188,14 1200,14 1200,26
+      1208,26 1208,38 1220,38 1220,26 1228,26 1228,38 1240,38 1240,26
+      1248,26 1248,38 1260,38 1260,26 1268,26 1268,38 1280,38 1280,26
+      1288,26 1288,14 1300,14 1300,26 1308,26 1308,14 1320,14 1320,26
+      1328,26 1328,14 1340,14 1340,26 1348,26 1348,14 1360,14 1360,26
+      1368,26 1368,38 1380,38 1380,26 1388,26 1388,38 1400,38 1400,26
+      1408,26 1408,38 1420,38 1420,26 1428,26 1440,26"/>
+</svg>
+</div>
+
+
+<!-- ════════════════════════════════ WHY US ════════════════════════════════ -->
+<section class="why" id="why">
+  <!-- large ornament behind content -->
+  <svg style="position:absolute;right:-60px;bottom:-60px;opacity:.06;pointer-events:none" width="500" height="500" viewBox="0 0 500 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Large 12-pointed star / sun motif -->
+    <circle cx="250" cy="250" r="220" stroke="#D4A017" stroke-width="1"/>
+    <circle cx="250" cy="250" r="160" stroke="#D4A017" stroke-width=".8"/>
+    <circle cx="250" cy="250" r="100" stroke="#D4A017" stroke-width=".8"/>
+    <path d="M250 30 L262 248 L480 250 L262 262 L250 470 L238 262 L20 250 L238 248 Z" stroke="#D4A017" stroke-width="1.2" fill="none"/>
+    <path d="M95 95 L249 239 L405 95" stroke="#D4A017" stroke-width=".7" fill="none"/>
+    <path d="M95 405 L249 261 L405 405" stroke="#D4A017" stroke-width=".7" fill="none"/>
+    <!-- qoshqar horns at 4 corners of the star -->
+    <path d="M250 70 Q260 70 260 85 Q260 95 250 95 Q242 95 242 87 Q242 80 250 80" stroke="#D4A017" stroke-width="1" fill="none"/>
+    <path d="M250 430 Q260 430 260 415 Q260 405 250 405 Q242 405 242 413 Q242 420 250 420" stroke="#D4A017" stroke-width="1" fill="none"/>
+    <path d="M70 250 Q70 260 85 260 Q95 260 95 250 Q95 242 87 242 Q80 242 80 250" stroke="#D4A017" stroke-width="1" fill="none"/>
+    <path d="M430 250 Q430 260 415 260 Q405 260 405 250 Q405 242 413 242 Q420 242 420 250" stroke="#D4A017" stroke-width="1" fill="none"/>
+  </svg>
+
+  <div style="position:relative;z-index:1">
+    <div class="eyebrow">Наши преимущества</div>
+    <h2 class="sec-title">Почему выбирают нас</h2>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">🏠</div><div class="why-title">Выезд без доплат</div><div class="why-body">Приезжаем к вам бесплатно. Никаких скрытых наценок за выезд или срочность.</div></div>
+      <div class="why-card"><div class="why-icon">🛡️</div><div class="why-title">Гарантия 90 дней</div><div class="why-body">На все виды работ и запчасти — официальная гарантия. Не устроит — исправим бесплатно.</div></div>
+      <div class="why-card"><div class="why-icon">🔩</div><div class="why-title">Оригинальные детали</div><div class="why-body">Работаем только с сертифицированными поставщиками. Никаких дешёвых копий.</div></div>
+      <div class="why-card"><div class="why-icon">💳</div><div class="why-title">Честные цены</div><div class="why-body">Цена согласовывается до начала работ. Kaspi Pay, карты и наличные. Без сюрпризов.</div></div>
+      <div class="why-card"><div class="why-icon">📍</div><div class="why-title">16 городов КЗ</div><div class="why-body">Алматы, Астана, Шымкент, Атырау, Актобе, Павлодар и ещё 10 городов Казахстана.</div></div>
+      <div class="why-card"><div class="why-icon">⚡</div><div class="why-title">Быстро и удобно</div><div class="why-body">Большинство ремонтов — 30–60 минут. Вы не теряете день, сидя в сервисе.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ORNAMENT BAND 4 — alternating stars & diamonds ════ -->
+<div class="orn-band">
+<svg viewBox="0 0 1440 60" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="60" fill="#FDF7ED"/>
+  <line x1="0" y1="6" x2="1440" y2="6" stroke="#D4A017" stroke-width=".7"/>
+  <line x1="0" y1="54" x2="1440" y2="54" stroke="#D4A017" stroke-width=".7"/>
+  <line x1="0" y1="12" x2="1440" y2="12" stroke="#D4A017" stroke-width=".35" opacity=".5"/>
+  <line x1="0" y1="48" x2="1440" y2="48" stroke="#D4A017" stroke-width=".35" opacity=".5"/>
+  <!-- alternating star / diamond row every 60px -->
+  <g fill="none" stroke="#D4A017" stroke-width="1">
+    <!-- stars at 0,120,240... diamonds at 60,180,300... -->
+    <!-- star unit -->
+    <g id="su">
+      <path d="M30 18 L33 27 L42 30 L33 33 L30 42 L27 33 L18 30 L27 27 Z"/>
+      <circle cx="30" cy="30" r="4"/>
+    </g>
+    <!-- diamond unit -->
+    <g id="du">
+      <path d="M90 18 L96 30 L90 42 L84 30 Z"/>
+      <path d="M84 30 L90 24 L96 30 L90 36 Z" opacity=".4"/>
+    </g>
+    <use href="#su" x="0"/><use href="#du" x="0"/>
+    <use href="#su" x="120"/><use href="#du" x="120"/>
+    <use href="#su" x="240"/><use href="#du" x="240"/>
+    <use href="#su" x="360"/><use href="#du" x="360"/>
+    <use href="#su" x="480"/><use href="#du" x="480"/>
+    <use href="#su" x="600"/><use href="#du" x="600"/>
+    <use href="#su" x="720"/><use href="#du" x="720"/>
+    <use href="#su" x="840"/><use href="#du" x="840"/>
+    <use href="#su" x="960"/><use href="#du" x="960"/>
+    <use href="#su" x="1080"/><use href="#du" x="1080"/>
+    <use href="#su" x="1200"/><use href="#du" x="1200"/>
+    <use href="#su" x="1320"/><use href="#du" x="1320"/>
+  </g>
+</svg>
+</div>
+
+
+<!-- ════════════════════════════════ REVIEWS ════════════════════════════════ -->
+<section class="reviews" style="padding-top:60px">
+  <!-- subtle diamond tiled bg -->
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <svg width="100%" height="100%"><defs><pattern id="dp" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M20 4 L36 20 L20 36 L4 20 Z" fill="none" stroke="#D4A017" stroke-width="0.4" opacity="0.13"/><circle cx="20" cy="20" r="2" fill="#D4A017" opacity="0.07"/></pattern></defs><rect width="100%" height="100%" fill="url(#dp)"/></svg>
+  </div>
+  <div style="position:relative;z-index:1">
+    <div class="eyebrow">Отзывы клиентов</div>
+    <h2 class="sec-title">Нам доверяют</h2>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">«Разбил экран iPhone прямо перед важной встречей. Мастер приехал за 40 минут, заменил дисплей за час прямо в моём офисе. Качество отличное!»</div>
+        <div class="rev-author"><div class="rev-avatar">АС</div><div><div class="rev-name">Асхат Смагулов</div><div class="rev-city">Алматы</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">«Телефон упал в воду. Не верила что можно спасти. Мастер приехал домой, провёл чистку — телефон работает как новый!»</div>
+        <div class="rev-author"><div class="rev-avatar">ДМ</div><div><div class="rev-name">Динара Мухамедова</div><div class="rev-city">Астана</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-text">«Оперативно, профессионально, честно. Цена совпала с первоначальной оценкой. Буду рекомендовать всем друзьям и коллегам.»</div>
+        <div class="rev-author"><div class="rev-avatar">БА</div><div><div class="rev-name">Берик Ахметов</div><div class="rev-city">Шымкент</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════ ORNAMENT BAND 5 — qoshkarmuyiz (dual horn row) dark ════ -->
+<div class="orn-band">
+<svg viewBox="0 0 1440 64" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1440" height="64" fill="#16100A"/>
+  <line x1="0" y1="5" x2="1440" y2="5" stroke="#D4A017" stroke-width=".6" opacity=".4"/>
+  <line x1="0" y1="59" x2="1440" y2="59" stroke="#D4A017" stroke-width=".6" opacity=".4"/>
+  <!-- dual horn band: top horns + bottom horns mirrored -->
+  <g fill="none" stroke="#D4A017" stroke-width="1.1">
+    <g id="qm">
+      <!-- top horn pair (open up) -->
+      <path d="M0 32 Q0 16 12 16 Q22 16 22 26 Q22 33 15 33 Q9 33 9 27"/>
+      <path d="M48 32 Q48 16 36 16 Q26 16 26 26 Q26 33 33 33 Q39 33 39 27"/>
+      <!-- center motif -->
+      <path d="M24 32 L24 40 M24 40 L19 44 M24 40 L29 44" stroke-width=".8"/>
+      <circle cx="24" cy="32" r="2.5" fill="#D4A017" opacity=".5"/>
+    </g>
+    <use href="#qm" x="48"/><use href="#qm" x="96"/><use href="#qm" x="144"/>
+    <use href="#qm" x="192"/><use href="#qm" x="240"/><use href="#qm" x="288"/>
+    <use href="#qm" x="336"/><use href="#qm" x="384"/><use href="#qm" x="432"/>
+    <use href="#qm" x="480"/><use href="#qm" x="528"/><use href="#qm" x="576"/>
+    <use href="#qm" x="624"/><use href="#qm" x="672"/><use href="#qm" x="720"/>
+    <use href="#qm" x="768"/><use href="#qm" x="816"/><use href="#qm" x="864"/>
+    <use href="#qm" x="912"/><use href="#qm" x="960"/><use href="#qm" x="1008"/>
+    <use href="#qm" x="1056"/><use href="#qm" x="1104"/><use href="#qm" x="1152"/>
+    <use href="#qm" x="1200"/><use href="#qm" x="1248"/><use href="#qm" x="1296"/>
+    <use href="#qm" x="1344"/><use href="#qm" x="1392"/>
+  </g>
+</svg>
+</div>
+
+
+<!-- ════════════════════════════════ QUOTE ════════════════════════════════ -->
+<section class="quote" id="quote" style="background:var(--cream);position:relative;overflow:hidden">
+  <!-- tiled ornament bg -->
+  <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+    <svg width="100%" height="100%"><defs><pattern id="op" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 4 L56 30 L30 56 L4 30 Z" fill="none" stroke="#D4A017" stroke-width="0.5" opacity="0.14"/><path d="M30 14 L46 30 L30 46 L14 30 Z" fill="none" stroke="#D4A017" stroke-width="0.35" opacity="0.1"/><circle cx="30" cy="30" r="3" fill="none" stroke="#D4A017" stroke-width="0.4" opacity="0.14"/></pattern></defs><rect width="100%" height="100%" fill="url(#op)"/></svg>
+  </div>
+
+  <div class="quote-layout" style="position:relative;z-index:1">
+    <div>
+      <div class="eyebrow">Заявка онлайн</div>
+      <h2 class="sec-title">Получите<br/><span style="color:var(--red)">быструю оценку</span></h2>
+      <p class="sec-sub">Заполните форму — перезвоним в течение 15 минут и назначим удобное время.</p>
+
+      <div class="price-block" style="margin-top:28px;position:relative">
+        <!-- price block inner ornament -->
+        <svg style="position:absolute;right:12px;bottom:12px;opacity:.1;pointer-events:none" width="70" height="70" viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M35 5 L40 30 L65 35 L40 40 L35 65 L30 40 L5 35 L30 30 Z" stroke="#D4A017" stroke-width="1.5" fill="none"/>
+          <circle cx="35" cy="35" r="8" stroke="#D4A017" stroke-width="1" fill="none"/>
+        </svg>
+        <div class="price-head">Примерные цены</div>
+        <div class="price-row"><span class="price-lbl">Замена экрана (iPhone)</span><span class="price-val">от 25 000 ₸</span></div>
+        <div class="price-row"><span class="price-lbl">Замена батареи</span><span class="price-val">от 8 000 ₸</span></div>
+        <div class="price-row"><span class="price-lbl">Порт зарядки</span><span class="price-val">от 6 000 ₸</span></div>
+        <div class="price-row"><span class="price-lbl">Водяной ущерб</span><span class="price-val">от 12 000 ₸</span></div>
+        <div class="price-row"><span class="price-lbl">Диагностика (без ремонта)</span><span class="price-val">2 500 ₸</span></div>
+        <div class="price-note">Точная цена — после бесплатной диагностики на месте.</div>
+      </div>
+
+      <div style="margin-top:20px">
+        <div class="areas-title">🗺️ Зоны обслуживания</div>
+        <div class="areas-wrap">
+          <span class="area-pill">Алматы</span><span class="area-pill">Астана</span>
+          <span class="area-pill">Шымкент</span><span class="area-pill">Атырау</span>
+          <span class="area-pill">Актобе</span><span class="area-pill">Павлодар</span>
+          <span class="area-pill">Караганда</span><span class="area-pill">Тараз</span>
+          <span class="area-pill">и другие…</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="form-wrap">
+        <div id="fc">
+          <div class="form-wrap-title">Оставить заявку</div>
+          <div class="form-wrap-sub">Ответим в течение 15 минут</div>
+          <div class="fg"><label class="flabel">Ваше имя</label><input type="text" class="fc-inp fc" placeholder="Асхат Жаксыбеков" id="fn"/></div>
+          <div class="fg"><label class="flabel">Номер телефона</label><input type="tel" class="fc" placeholder="+7 700 000 00 00" id="fp"/></div>
+          <div class="fg"><label class="flabel">Город</label>
+            <select class="fc" id="fci">
+              <option value="">— Выберите город —</option>
+              <option>Алматы</option><option>Астана</option><option>Шымкент</option>
+              <option>Атырау</option><option>Актобе</option><option>Павлодар</option>
+              <option>Караганда</option><option>Тараз</option><option>Другой</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Устройство</label>
+            <select class="fc" id="fd">
+              <option value="">— Выберите тип —</option>
+              <option>iPhone</option><option>Android смартфон</option><option>Ноутбук</option>
+              <option>Планшет / iPad</option><option>Игровая консоль</option><option>Смарт-часы</option>
+            </select>
+          </div>
+          <div class="fg"><label class="flabel">Опишите проблему</label>
+            <textarea class="fc" rows="3" placeholder="Разбит экран, не заряжается, не включается…" id="fpr" style="resize:vertical"></textarea>
+          </div>
+          <button class="fsub" onclick="submitForm()">Отправить заявку →</button>
+          <div class="trust">
+            <div class="tbadge">🔒 Данные в безопасности</div>
+            <div class="tbadge">⏱ Ответ за 15 мин</div>
+            <div class="tbadge">✅ Гарантия работ</div>
+          </div>
+        </div>
+        <div class="form-success" id="fs">
+          <div class="fs-icon">✅</div>
+          <div class="fs-title">Заявка принята!</div>
+          <div class="fs-sub" id="fst">Мы перезвоним вам в ближайшие 15 минут.</div>
+          <div style="margin:16px 0;padding:14px 18px;background:var(--gold-pale);border-radius:10px;border:1px solid rgba(212,160,23,0.4)">
+            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--brown);margin-bottom:4px">Ваш номер заказа</div>
+            <div id="fs-ordernum" style="font-size:22px;font-weight:800;color:var(--dark);letter-spacing:2px"></div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:4px">Сохраните номер — им можно отслеживать заказ</div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+            <a id="fs-track-btn" href="#tracking" onclick="trackFromForm()" style="background:var(--red);color:#fff;padding:11px 22px;border-radius:8px;font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;gap:6px">📦 Отследить заказ</a>
+            <button class="fsub" style="width:auto;padding:11px 26px;background:transparent;border:1px solid rgba(92,61,30,0.3);color:var(--muted);font-size:14px" onclick="resetForm()">Новая заявка</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════ TRACKING ════════════════════════════════ -->
+<section id="tracking" style="background:var(--dark);padding:80px 5%;position:relative;overflow:hidden">
+
+  <!-- ornament bg -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.05" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="190" stroke="#D4A017" stroke-width="1"/>
+    <circle cx="200" cy="200" r="140" stroke="#D4A017" stroke-width=".7"/>
+    <circle cx="200" cy="200" r="90" stroke="#D4A017" stroke-width=".7"/>
+    <line x1="200" y1="10" x2="200" y2="390" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="10" y1="200" x2="390" y2="200" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="55" y1="55" x2="345" y2="345" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="345" y1="55" x2="55" y2="345" stroke="#D4A017" stroke-width=".6"/>
+  </svg>
+
+  <div style="position:relative;z-index:1">
+    <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:2.5px;color:var(--gold-light);margin-bottom:12px;display:flex;align-items:center;gap:10px">
+      <span style="width:22px;height:2px;background:var(--gold-light);display:inline-block;flex-shrink:0"></span>Отслеживание заказа
+    </div>
+    <h2 style="font-size:clamp(26px,3.2vw,40px);font-weight:800;color:#fff;margin-bottom:8px">Следите за мастером в реальном времени</h2>
+    <p style="font-size:15px;color:rgba(255,255,255,0.5);margin-bottom:36px">Как в Яндекс.Такси — видите где мастер, сколько ехать и на каком этапе ремонт</p>
+
+    <!-- TRACKER INPUT / LOOKUP -->
+    <div id="tracker-lookup" style="max-width:520px;background:rgba(255,255,255,0.05);border:1px solid rgba(212,160,23,0.25);border-radius:16px;padding:28px">
+      <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:6px">Введите номер заказа</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:18px">Номер отправляется в SMS после оформления заявки</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <input id="order-input" type="text" placeholder="ЖФ-2025-4821" style="flex:1;min-width:160px;padding:11px 14px;background:rgba(255,255,255,0.08);border:1px solid rgba(212,160,23,0.3);border-radius:8px;font-size:15px;font-family:inherit;color:#fff;outline:none;letter-spacing:1px" />
+        <button onclick="lookupOrder()" style="background:var(--red);color:#fff;border:none;padding:11px 22px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:background .18s" onmouseover="this.style.background='#a01e23'" onmouseout="this.style.background='var(--red)'">Найти заказ</button>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.07)">
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-bottom:10px">Попробуйте демо-заказы:</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button onclick="loadDemo('ЖФ-2025-4821','enroute')" style="background:rgba(212,160,23,0.12);border:1px solid rgba(212,160,23,0.3);color:var(--gold-light);padding:5px 13px;border-radius:100px;font-size:12px;cursor:pointer;font-family:inherit">ЖФ-2025-4821 — едет мастер</button>
+          <button onclick="loadDemo('ЖФ-2025-4756','repair')" style="background:rgba(212,160,23,0.12);border:1px solid rgba(212,160,23,0.3);color:var(--gold-light);padding:5px 13px;border-radius:100px;font-size:12px;cursor:pointer;font-family:inherit">ЖФ-2025-4756 — идёт ремонт</button>
+          <button onclick="loadDemo('ЖФ-2025-4700','done')" style="background:rgba(212,160,23,0.12);border:1px solid rgba(212,160,23,0.3);color:var(--gold-light);padding:5px 13px;border-radius:100px;font-size:12px;cursor:pointer;font-family:inherit">ЖФ-2025-4700 — готово</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TRACKER PANEL (hidden until order loaded) -->
+    <div id="tracker-panel" style="display:none">
+
+      <!-- top bar: order info + status badge -->
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:24px">
+        <div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.4);margin-bottom:3px">Заказ <span id="tr-ordernum" style="color:var(--gold-light);font-weight:700"></span></div>
+          <div id="tr-device" style="font-size:17px;font-weight:800;color:#fff"></div>
+          <div id="tr-client" style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:2px"></div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div id="tr-status-badge" style="padding:7px 18px;border-radius:100px;font-size:13px;font-weight:700"></div>
+          <button onclick="closeTracker()" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.5);padding:7px 14px;border-radius:8px;font-size:12px;cursor:pointer;font-family:inherit">✕ Закрыть</button>
+        </div>
+      </div>
+
+      <!-- main grid: map + timeline -->
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start">
+
+        <!-- MAP CANVAS -->
+        <div style="background:#1a2030;border-radius:16px;overflow:hidden;position:relative;height:420px;border:1px solid rgba(212,160,23,0.2)">
+
+          <!-- map grid lines (road simulation) -->
+          <canvas id="map-canvas" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+
+          <!-- map UI overlays -->
+          <!-- ETA chip top-left -->
+          <div style="position:absolute;top:14px;left:14px;background:rgba(22,16,10,0.92);border:1px solid rgba(212,160,23,0.35);border-radius:10px;padding:10px 14px;backdrop-filter:blur(8px)">
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);margin-bottom:2px;text-transform:uppercase;letter-spacing:1px">Прибытие через</div>
+            <div id="tr-eta" style="font-size:26px;font-weight:800;color:var(--gold-light);line-height:1"></div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:2px" id="tr-eta-label">минут</div>
+          </div>
+
+          <!-- master info chip bottom -->
+          <div style="position:absolute;bottom:14px;left:14px;right:14px;background:rgba(22,16,10,0.92);border:1px solid rgba(212,160,23,0.2);border-radius:12px;padding:12px 14px;backdrop-filter:blur(8px);display:flex;align-items:center;gap:12px">
+            <div style="width:44px;height:44px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;border:2px solid rgba(212,160,23,0.4)">👨‍🔧</div>
+            <div style="flex:1">
+              <div style="font-size:14px;font-weight:700;color:#fff" id="tr-master-name"></div>
+              <div style="display:flex;align-items:center;gap:6px;margin-top:3px">
+                <span style="color:#F0CB6A;font-size:12px">★ <span id="tr-master-rating"></span></span>
+                <span style="color:rgba(255,255,255,0.3);font-size:11px">·</span>
+                <span style="font-size:12px;color:rgba(255,255,255,0.4)" id="tr-master-jobs"></span>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <a href="tel:+77001234567" style="width:36px;height:36px;background:rgba(192,39,45,0.25);border:1px solid rgba(192,39,45,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none">📞</a>
+              <a href="#" style="width:36px;height:36px;background:rgba(0,180,80,0.2);border:1px solid rgba(0,180,80,0.3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none">💬</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- TIMELINE SIDEBAR -->
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--gold);margin-bottom:16px">Этапы заказа</div>
+          <div id="tr-timeline"></div>
+
+          <!-- repair progress bar (shown during repair) -->
+          <div id="tr-repair-block" style="display:none;margin-top:20px;background:rgba(255,255,255,0.04);border:1px solid rgba(212,160,23,0.18);border-radius:12px;padding:16px">
+            <div style="font-size:12px;color:rgba(255,255,255,0.4);margin-bottom:8px;text-transform:uppercase;letter-spacing:1px">Прогресс ремонта</div>
+            <div style="background:rgba(255,255,255,0.08);border-radius:100px;height:8px;overflow:hidden;margin-bottom:8px">
+              <div id="tr-progress-bar" style="height:100%;background:linear-gradient(90deg,var(--red),var(--gold));border-radius:100px;transition:width 1s ease"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between">
+              <span style="font-size:12px;color:rgba(255,255,255,0.4)" id="tr-progress-label"></span>
+              <span style="font-size:12px;font-weight:700;color:var(--gold-light)" id="tr-progress-pct"></span>
+            </div>
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:6px" id="tr-checklist"></div>
+          </div>
+
+          <!-- done block -->
+          <div id="tr-done-block" style="display:none;margin-top:20px;background:rgba(0,160,60,0.1);border:1px solid rgba(0,200,80,0.25);border-radius:12px;padding:18px;text-align:center">
+            <div style="font-size:32px;margin-bottom:8px">✅</div>
+            <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:5px">Ремонт завершён!</div>
+            <div style="font-size:12.5px;color:rgba(255,255,255,0.45);margin-bottom:14px">Пожалуйста, оцените работу мастера</div>
+            <div id="star-rating" style="display:flex;justify-content:center;gap:6px;font-size:28px;cursor:pointer">
+              <span onclick="rateStar(1)" style="transition:transform .1s">☆</span>
+              <span onclick="rateStar(2)" style="transition:transform .1s">☆</span>
+              <span onclick="rateStar(3)" style="transition:transform .1s">☆</span>
+              <span onclick="rateStar(4)" style="transition:transform .1s">☆</span>
+              <span onclick="rateStar(5)" style="transition:transform .1s">☆</span>
+            </div>
+            <div id="rate-thanks" style="display:none;font-size:13px;color:var(--gold-light);margin-top:8px;font-weight:600">Спасибо за оценку! 🙏</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /tracker-panel -->
+  </div>
+</section>
+
+<style>
+@keyframes masterPulse{0%,100%{r:10}50%{r:13}}
+@keyframes ripple{0%{r:18;opacity:.6}100%{r:40;opacity:0}}
+@keyframes blinkDot{0%,100%{opacity:1}50%{opacity:.3}}
+.tr-step{display:flex;gap:14px;padding:12px 0;position:relative}
+.tr-step:not(:last-child)::before{content:'';position:absolute;left:15px;top:36px;bottom:-12px;width:2px;background:rgba(255,255,255,0.07)}
+.tr-step.done::before{background:rgba(212,160,23,0.35)}
+.tr-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;border:2px solid rgba(255,255,255,0.1)}
+.tr-dot.done{background:rgba(212,160,23,0.2);border-color:rgba(212,160,23,0.5)}
+.tr-dot.active{background:rgba(192,39,45,0.25);border-color:var(--red);animation:blinkDot 1.8s infinite}
+.tr-dot.pending{background:rgba(255,255,255,0.04);border-color:rgba(255,255,255,0.08)}
+.tr-step-title{font-size:13.5px;font-weight:700;color:#fff}
+.tr-step-title.pending{color:rgba(255,255,255,0.35)}
+.tr-step-time{font-size:11.5px;color:rgba(255,255,255,0.35);margin-top:2px}
+.tr-check{display:flex;align-items:center;gap:8px;font-size:12px;padding:4px 0}
+.tr-check.done{color:rgba(255,255,255,0.6)}
+.tr-check.done::before{content:'✓';color:#4caf50;font-weight:700;font-size:13px;width:14px}
+.tr-check.pending{color:rgba(255,255,255,0.25)}
+.tr-check.pending::before{content:'○';color:rgba(255,255,255,0.2);font-size:11px;width:14px}
+.tr-check.active{color:var(--gold-light)}
+.tr-check.active::before{content:'⟳';color:var(--gold-light);animation:blinkDot 1s infinite;width:14px}
+</style>
+
+<script>
+/* ─── ORDER DATA ─── */
+const ORDERS = {
+  'ЖФ-2025-4821': {
+    status:'enroute',
+    device:'Samsung Galaxy S24 Ultra',
+    problem:'Разбит экран',
+    client:'Асхат С.',
+    address:'ул. Панфилова 105, кв. 14',
+    master:{name:'Ерлан Жаксыбеков', rating:'4.97', jobs:'1 240 ремонтов'},
+    eta:12,
+    times:{confirm:'10:15', enroute:'10:28', arrive:null, repair:null, done:null}
+  },
+  'ЖФ-2025-4756': {
+    status:'repair',
+    device:'iPhone 15 Pro',
+    problem:'Замена батареи',
+    client:'Динара М.',
+    address:'пр. Достык 38, офис 504',
+    master:{name:'Нурлан Сейткали', rating:'4.95', jobs:'876 ремонтов'},
+    eta:0,
+    progress:65,
+    times:{confirm:'09:05', enroute:'09:20', arrive:'09:47', repair:'10:03', done:null}
+  },
+  'ЖФ-2025-4700': {
+    status:'done',
+    device:'Xiaomi 13 Pro',
+    problem:'Порт зарядки',
+    client:'Берик А.',
+    address:'ул. Байтурсынова 9',
+    master:{name:'Айдар Касымов', rating:'4.98', jobs:'2 104 ремонта'},
+    eta:0,
+    times:{confirm:'08:00', enroute:'08:14', arrive:'08:38', repair:'08:52', done:'09:24'}
+  }
+};
+
+const STEPS = [
+  {key:'confirm', label:'Заявка принята',    icon:'📋'},
+  {key:'enroute', label:'Мастер в пути',     icon:'🚗'},
+  {key:'arrive',  label:'Мастер прибыл',     icon:'📍'},
+  {key:'repair',  label:'Идёт ремонт',       icon:'🔧'},
+  {key:'done',    label:'Ремонт завершён',   icon:'✅'}
+];
+const STATUS_ORDER = ['confirm','enroute','arrive','repair','done'];
+
+const REPAIR_CHECKS = {
+  'Разбит экран':    ['Диагностика дисплея','Разборка устройства','Замена дисплея','Сборка и тест'],
+  'Замена батареи':  ['Диагностика АКБ','Разборка устройства','Установка батареи','Калибровка и тест'],
+  'Порт зарядки':    ['Проверка порта','Разборка устройства','Замена порта','Финальный тест'],
+};
+const DEFAULT_CHECKS = ['Диагностика','Разборка','Замена детали','Сборка и тест'];
+
+let trInterval = null;
+let masterPos = {x:0.15, y:0.3};
+let masterTarget = {x:0.5, y:0.5};
+let etaCounter = 0;
+let animFrame = null;
+let mapCtx = null;
+
+function lookupOrder(){
+  const v = document.getElementById('order-input').value.trim().toUpperCase();
+  if(ORDERS[v]){ showTracker(v, ORDERS[v]); }
+  else { alert('Заказ не найден. Попробуйте демо-номер: ЖФ-2025-4821'); }
+}
+
+function loadDemo(num, _){ document.getElementById('order-input').value = num; lookupOrder(); }
+
+function closeTracker(){
+  document.getElementById('tracker-panel').style.display='none';
+  document.getElementById('tracker-lookup').style.display='block';
+  if(trInterval) clearInterval(trInterval);
+  if(animFrame) cancelAnimationFrame(animFrame);
+}
+
+function showTracker(num, o){
+  document.getElementById('tracker-lookup').style.display='none';
+  const p = document.getElementById('tracker-panel');
+  p.style.display='block';
+  document.getElementById('tr-ordernum').textContent = num;
+  document.getElementById('tr-device').textContent = o.device;
+  document.getElementById('tr-client').textContent = o.client + ' · ' + o.address;
+  document.getElementById('tr-master-name').textContent = o.master.name;
+  document.getElementById('tr-master-rating').textContent = o.master.rating;
+  document.getElementById('tr-master-jobs').textContent = o.master.jobs;
+
+  // status badge
+  const sb = document.getElementById('tr-status-badge');
+  const statusMap = {
+    confirm:{label:'✅ Подтверждён', bg:'rgba(0,160,60,0.2)', border:'rgba(0,200,80,0.35)', color:'#6effa0'},
+    enroute:{label:'🚗 Мастер едет', bg:'rgba(212,160,23,0.18)', border:'rgba(212,160,23,0.4)', color:'#F0CB6A'},
+    arrive: {label:'📍 Мастер на месте', bg:'rgba(212,160,23,0.18)', border:'rgba(212,160,23,0.4)', color:'#F0CB6A'},
+    repair: {label:'🔧 Идёт ремонт', bg:'rgba(192,39,45,0.2)', border:'rgba(192,39,45,0.4)', color:'#ff8a8a'},
+    done:   {label:'✅ Завершён', bg:'rgba(0,160,60,0.2)', border:'rgba(0,200,80,0.35)', color:'#6effa0'}
+  };
+  const sm = statusMap[o.status]||statusMap.confirm;
+  sb.style.cssText = `padding:7px 18px;border-radius:100px;font-size:13px;font-weight:700;background:${sm.bg};border:1px solid ${sm.border};color:${sm.color}`;
+  sb.textContent = sm.label;
+
+  // ETA
+  etaCounter = o.eta||0;
+  const etaEl = document.getElementById('tr-eta');
+  const etaLbl = document.getElementById('tr-eta-label');
+  if(o.status==='done'){ etaEl.textContent='—'; etaLbl.textContent='завершено'; }
+  else if(o.status==='repair'){ etaEl.textContent='~40'; etaLbl.textContent='мин до конца'; }
+  else if(o.status==='arrive'){ etaEl.textContent='0'; etaLbl.textContent='мастер здесь'; }
+  else { etaEl.textContent = etaCounter; etaLbl.textContent='минут'; }
+
+  // timeline
+  buildTimeline(o);
+
+  // repair block
+  const rb = document.getElementById('tr-repair-block');
+  const db = document.getElementById('tr-done-block');
+  rb.style.display='none'; db.style.display='none';
+  if(o.status==='repair'){
+    rb.style.display='block';
+    const pct = o.progress||50;
+    document.getElementById('tr-progress-bar').style.width = pct+'%';
+    document.getElementById('tr-progress-pct').textContent = pct+'%';
+    document.getElementById('tr-progress-label').textContent = 'Замена запчасти';
+    buildChecklist(o);
+  } else if(o.status==='done'){
+    db.style.display='block';
+  }
+
+  // map
+  initMap(o);
+
+  // live ETA countdown (enroute only)
+  if(trInterval) clearInterval(trInterval);
+  if(o.status==='enroute' && etaCounter>0){
+    trInterval = setInterval(()=>{
+      etaCounter = Math.max(0, etaCounter-1);
+      etaEl.textContent = etaCounter;
+      if(etaCounter===0){ clearInterval(trInterval); etaLbl.textContent='прибывает!'; }
+    }, 4000);
+  }
+
+  p.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function buildTimeline(o){
+  const tl = document.getElementById('tr-timeline');
+  tl.innerHTML='';
+  const currentIdx = STATUS_ORDER.indexOf(o.status);
+  STEPS.forEach((s,i)=>{
+    const state = i<currentIdx?'done': i===currentIdx?'active':'pending';
+    const time = o.times[s.key]||'';
+    const div = document.createElement('div');
+    div.className = 'tr-step '+(state==='done'?'done':'');
+    div.innerHTML = `
+      <div class="tr-dot ${state}">${state==='done'?'✓': state==='active'?s.icon:'·'}</div>
+      <div>
+        <div class="tr-step-title ${state==='pending'?'pending':''}">${s.label}</div>
+        <div class="tr-step-time">${time?'в '+time: state==='pending'?'ожидается':'—'}</div>
+      </div>`;
+    tl.appendChild(div);
+  });
+}
+
+function buildChecklist(o){
+  const cl = document.getElementById('tr-checklist');
+  cl.innerHTML='';
+  const checks = REPAIR_CHECKS[o.problem]||DEFAULT_CHECKS;
+  const pct = o.progress||50;
+  const doneCount = Math.floor((pct/100)*checks.length);
+  checks.forEach((c,i)=>{
+    const state = i<doneCount?'done': i===doneCount?'active':'pending';
+    const d = document.createElement('div');
+    d.className='tr-check '+state;
+    d.textContent = c;
+    cl.appendChild(d);
+  });
+}
+
+/* ─── MAP CANVAS ─── */
+function initMap(o){
+  const canvas = document.getElementById('map-canvas');
+  const container = canvas.parentElement;
+  canvas.width = container.offsetWidth||600;
+  canvas.height = container.offsetHeight||420;
+  mapCtx = canvas.getContext('2d');
+
+  // set master start position based on status
+  if(o.status==='enroute'){
+    masterPos={x:.12,y:.22}; masterTarget={x:.55,y:.58};
+  } else if(o.status==='arrive'||o.status==='repair'){
+    masterPos={x:.55,y:.58}; masterTarget={x:.55,y:.58};
+  } else {
+    masterPos={x:.55,y:.58}; masterTarget={x:.55,y:.58};
+  }
+
+  if(animFrame) cancelAnimationFrame(animFrame);
+  let rippleR=18, rippleA=0.6;
+  let masterAngle=0;
+  let tick=0;
+
+  function draw(){
+    const W=canvas.width, H=canvas.height;
+    mapCtx.clearRect(0,0,W,H);
+
+    // ── background
+    mapCtx.fillStyle='#1a2030'; mapCtx.fillRect(0,0,W,H);
+
+    // ── grid roads
+    mapCtx.strokeStyle='rgba(255,255,255,0.05)'; mapCtx.lineWidth=1;
+    for(let x=0;x<W;x+=60){drawLine(0,x,0,x,H);}
+    for(let y=0;y<H;y+=60){drawLine(0,0,y,W,y);}
+
+    // ── main roads (thicker, lighter)
+    mapCtx.strokeStyle='rgba(255,255,255,0.09)'; mapCtx.lineWidth=8;
+    [0.25,0.55,0.75].forEach(fx=>drawLine(0,fx*W,0,fx*W,H));
+    [0.3,0.6,0.8].forEach(fy=>drawLine(0,0,fy*H,W,fy*H));
+
+    // ── road labels (faint)
+    mapCtx.fillStyle='rgba(255,255,255,0.08)'; mapCtx.font='10px Inter,sans-serif';
+    mapCtx.fillText('пр. Достык',W*.27,H*.28);
+    mapCtx.fillText('ул. Панфилова',W*.57,H*.18);
+    mapCtx.fillText('ул. Абая',W*.04,H*.62);
+
+    // ── destination pin (client location)
+    const dx=W*0.55, dy=H*0.58;
+    mapCtx.beginPath(); mapCtx.arc(dx,dy,14,0,Math.PI*2);
+    mapCtx.fillStyle='rgba(212,160,23,0.15)'; mapCtx.fill();
+    mapCtx.strokeStyle='rgba(212,160,23,0.5)'; mapCtx.lineWidth=2; mapCtx.stroke();
+    // destination icon
+    mapCtx.font='16px serif'; mapCtx.fillStyle='#D4A017';
+    mapCtx.textAlign='center'; mapCtx.textBaseline='middle';
+    mapCtx.fillText('🏠',dx,dy);
+    // label
+    mapCtx.font='bold 11px Inter,sans-serif'; mapCtx.fillStyle='rgba(255,255,255,0.65)';
+    mapCtx.fillText('Ваш адрес',dx,dy+26);
+    mapCtx.textAlign='start'; mapCtx.textBaseline='alphabetic';
+
+    // ── route line (only when enroute / en-route)
+    if(o.status==='enroute'){
+      const mx=W*masterPos.x, my=H*masterPos.y;
+      mapCtx.beginPath();
+      mapCtx.moveTo(mx,my);
+      mapCtx.lineTo(W*.25,H*.3);
+      mapCtx.lineTo(W*.25,H*.58);
+      mapCtx.lineTo(dx,dy);
+      mapCtx.setLineDash([8,5]);
+      mapCtx.strokeStyle='rgba(192,39,45,0.5)'; mapCtx.lineWidth=3; mapCtx.stroke();
+      mapCtx.setLineDash([]);
+    }
+
+    // ── master ripple
+    if(o.status!=='done'){
+      rippleR += 0.4; rippleA -= 0.008;
+      if(rippleR>40){rippleR=18; rippleA=0.6;}
+      const mpx=W*masterPos.x, mpy=H*masterPos.y;
+      mapCtx.beginPath(); mapCtx.arc(mpx,mpy,rippleR,0,Math.PI*2);
+      mapCtx.strokeStyle=`rgba(192,39,45,${rippleA})`; mapCtx.lineWidth=1.5; mapCtx.stroke();
+    }
+
+    // ── master dot
+    if(o.status==='enroute'){
+      // animate toward target
+      masterPos.x += (masterTarget.x-masterPos.x)*0.004;
+      masterPos.y += (masterTarget.y-masterPos.y)*0.004;
+    }
+    const mpx=W*masterPos.x, mpy=H*masterPos.y;
+    // shadow
+    mapCtx.beginPath(); mapCtx.arc(mpx,mpy,18,0,Math.PI*2);
+    mapCtx.fillStyle='rgba(192,39,45,0.2)'; mapCtx.fill();
+    // circle
+    mapCtx.beginPath(); mapCtx.arc(mpx,mpy,14,0,Math.PI*2);
+    mapCtx.fillStyle='#C0272D'; mapCtx.fill();
+    mapCtx.strokeStyle='rgba(255,255,255,0.6)'; mapCtx.lineWidth=2; mapCtx.stroke();
+    // icon
+    mapCtx.font='14px serif'; mapCtx.textAlign='center'; mapCtx.textBaseline='middle';
+    mapCtx.fillText('🔧',mpx,mpy);
+    mapCtx.textAlign='start'; mapCtx.textBaseline='alphabetic';
+
+    // ── compass
+    drawCompass(W-42,42,20);
+
+    tick++;
+    animFrame = requestAnimationFrame(draw);
+  }
+
+  function drawLine(lw,x1,y1,x2,y2){
+    mapCtx.beginPath(); mapCtx.moveTo(x1,y1); mapCtx.lineTo(x2,y2); mapCtx.stroke();
+  }
+
+  function drawCompass(cx,cy,r){
+    mapCtx.save();
+    mapCtx.beginPath(); mapCtx.arc(cx,cy,r,0,Math.PI*2);
+    mapCtx.fillStyle='rgba(22,16,10,0.7)'; mapCtx.fill();
+    mapCtx.strokeStyle='rgba(212,160,23,0.4)'; mapCtx.lineWidth=1; mapCtx.stroke();
+    mapCtx.font='bold 11px Inter,sans-serif';
+    mapCtx.textAlign='center'; mapCtx.textBaseline='middle';
+    mapCtx.fillStyle='rgba(255,255,255,0.6)'; mapCtx.fillText('С',cx,cy-r+9);
+    mapCtx.fillStyle='rgba(255,255,255,0.3)'; mapCtx.fillText('Ю',cx,cy+r-9);
+    mapCtx.fillText('З',cx-r+7,cy); mapCtx.fillText('В',cx+r-7,cy);
+    mapCtx.restore();
+  }
+
+  draw();
+}
+
+function rateStar(n){
+  const stars=document.getElementById('star-rating').children;
+  for(let i=0;i<5;i++){stars[i].textContent=i<n?'★':'☆'; stars[i].style.color=i<n?'#F0CB6A':'rgba(255,255,255,0.3)';}
+  document.getElementById('rate-thanks').style.display='block';
+}
+</script>
+
+<!-- ════════════════════════════════ CTA STRIP ════════════════════════════════ -->
+<div class="cta-strip" style="position:relative;overflow:hidden">
+  <!-- ornament overlay on red background -->
+  <svg style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- large diamond chain across -->
+    <g fill="none" stroke="white" stroke-width=".7" opacity=".12">
+      <g id="cd"><path d="M0 60 L30 20 L60 60 L30 100 Z"/><circle cx="30" cy="60" r="8"/></g>
+      <use href="#cd" x="60"/><use href="#cd" x="120"/><use href="#cd" x="180"/>
+      <use href="#cd" x="240"/><use href="#cd" x="300"/><use href="#cd" x="360"/>
+      <use href="#cd" x="420"/><use href="#cd" x="480"/><use href="#cd" x="540"/>
+      <use href="#cd" x="600"/><use href="#cd" x="660"/><use href="#cd" x="720"/>
+      <use href="#cd" x="780"/><use href="#cd" x="840"/><use href="#cd" x="900"/>
+      <use href="#cd" x="960"/><use href="#cd" x="1020"/><use href="#cd" x="1080"/>
+      <use href="#cd" x="1140"/><use href="#cd" x="1200"/><use href="#cd" x="1260"/>
+      <use href="#cd" x="1320"/><use href="#cd" x="1380"/>
+    </g>
+  </svg>
+  <div class="cta-strip" style="background:transparent;padding:0;position:relative;z-index:1">
+    <h2>Готовы починить ваш телефон?</h2>
+    <p>Наши мастера сейчас онлайн и готовы выехать к вам.</p>
+    <a href="tel:+77001234567">📞 +7 700 123 45 67</a>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════ FOOTER ════════════════════════════════ -->
+<footer>
+  <!-- large shanyrak ornament bottom right of footer -->
+  <svg style="position:absolute;right:-40px;bottom:-40px;opacity:.07;pointer-events:none" width="340" height="340" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="170" cy="170" r="160" stroke="#D4A017" stroke-width="1"/>
+    <circle cx="170" cy="170" r="120" stroke="#D4A017" stroke-width=".7"/>
+    <circle cx="170" cy="170" r="80" stroke="#D4A017" stroke-width=".7"/>
+    <circle cx="170" cy="170" r="40" stroke="#D4A017" stroke-width="1"/>
+    <line x1="170" y1="10" x2="170" y2="330" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="10" y1="170" x2="330" y2="170" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="57" y1="57" x2="283" y2="283" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="283" y1="57" x2="57" y2="283" stroke="#D4A017" stroke-width=".6"/>
+    <line x1="114" y1="14" x2="226" y2="326" stroke="#D4A017" stroke-width=".4"/>
+    <line x1="226" y1="14" x2="114" y2="326" stroke="#D4A017" stroke-width=".4"/>
+    <line x1="14" y1="114" x2="326" y2="226" stroke="#D4A017" stroke-width=".4"/>
+    <line x1="14" y1="226" x2="326" y2="114" stroke="#D4A017" stroke-width=".4"/>
+  </svg>
+
+  <!-- top footer ornament band -->
+  <svg style="display:block;width:100%;margin-bottom:36px" viewBox="0 0 1440 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="10" x2="1440" y2="10" stroke="#D4A017" stroke-width=".5" opacity=".3"/>
+    <g fill="#D4A017" opacity=".4">
+      <g id="fm"><path d="M0 10 L6 4 L12 10 L6 16 Z"/></g>
+      <use href="#fm" x="24"/><use href="#fm" x="48"/><use href="#fm" x="72"/>
+      <use href="#fm" x="96"/><use href="#fm" x="120"/><use href="#fm" x="144"/>
+      <use href="#fm" x="168"/><use href="#fm" x="192"/><use href="#fm" x="216"/>
+      <use href="#fm" x="240"/><use href="#fm" x="264"/><use href="#fm" x="288"/>
+      <use href="#fm" x="312"/><use href="#fm" x="336"/><use href="#fm" x="360"/>
+      <use href="#fm" x="384"/><use href="#fm" x="408"/><use href="#fm" x="432"/>
+      <use href="#fm" x="456"/><use href="#fm" x="480"/><use href="#fm" x="504"/>
+      <use href="#fm" x="528"/><use href="#fm" x="552"/><use href="#fm" x="576"/>
+      <use href="#fm" x="600"/><use href="#fm" x="624"/><use href="#fm" x="648"/>
+      <use href="#fm" x="672"/><use href="#fm" x="696"/><use href="#fm" x="720"/>
+      <use href="#fm" x="744"/><use href="#fm" x="768"/><use href="#fm" x="792"/>
+      <use href="#fm" x="816"/><use href="#fm" x="840"/><use href="#fm" x="864"/>
+      <use href="#fm" x="888"/><use href="#fm" x="912"/><use href="#fm" x="936"/>
+      <use href="#fm" x="960"/><use href="#fm" x="984"/><use href="#fm" x="1008"/>
+      <use href="#fm" x="1032"/><use href="#fm" x="1056"/><use href="#fm" x="1080"/>
+      <use href="#fm" x="1104"/><use href="#fm" x="1128"/><use href="#fm" x="1152"/>
+      <use href="#fm" x="1176"/><use href="#fm" x="1200"/><use href="#fm" x="1224"/>
+      <use href="#fm" x="1248"/><use href="#fm" x="1272"/><use href="#fm" x="1296"/>
+      <use href="#fm" x="1320"/><use href="#fm" x="1344"/><use href="#fm" x="1368"/>
+      <use href="#fm" x="1392"/><use href="#fm" x="1416"/>
+    </g>
+  </svg>
+
+  <div class="foot-top">
+    <div>
+      <div class="foot-logo">
+        <div class="foot-logo-icon">🔧</div>
+        <div class="foot-logo-name">Жылдам<span>Фикс</span></div>
+      </div>
+      <div class="foot-desc">Профессиональный выездной ремонт телефонов и гаджетов по всему Казахстану. Быстро, честно, с гарантией.</div>
+    </div>
+    <div>
+      <div class="foot-col-title">Услуги</div>
+      <ul class="foot-links">
+        <li><a href="#">Ремонт iPhone</a></li>
+        <li><a href="#">Ремонт Android</a></li>
+        <li><a href="#">Ремонт ноутбуков</a></li>
+        <li><a href="#">Ремонт планшетов</a></li>
+        <li><a href="#">Ремонт консолей</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Города</div>
+      <ul class="foot-links">
+        <li><a href="#">Алматы</a></li>
+        <li><a href="#">Астана</a></li>
+        <li><a href="#">Шымкент</a></li>
+        <li><a href="#">Атырау</a></li>
+        <li><a href="#">Павлодар</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-title">Контакты</div>
+      <ul class="foot-links">
+        <li><a href="tel:+77001234567">📞 +7 700 123 45 67</a></li>
+        <li><a href="#">✉️ info@zhyldamfix.kz</a></li>
+        <li><a href="#">💬 WhatsApp</a></li>
+        <li><a href="#">📱 Telegram</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- bottom ornament line -->
+  <svg style="display:block;width:100%;margin-bottom:20px" viewBox="0 0 1440 12" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="0" y1="6" x2="1440" y2="6" stroke="#D4A017" stroke-width=".5" opacity=".2"/>
+    <g fill="#D4A017" opacity=".25">
+      <use href="#fm" x="0"/><use href="#fm" x="24"/><use href="#fm" x="48"/>
+      <use href="#fm" x="72"/><use href="#fm" x="96"/><use href="#fm" x="120"/>
+    </g>
+  </svg>
+
+  <div class="foot-bottom">
+    <div class="foot-copy">© 2026 ЖылдамФикс. Все права защищены.</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <svg width="80" height="12" viewBox="0 0 80 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M6 2L10 6L6 10L2 6Z" fill="#D4A017" opacity=".5"/>
+        <path d="M20 2L24 6L20 10L16 6Z" fill="#D4A017" opacity=".5"/>
+        <path d="M34 2L38 6L34 10L30 6Z" fill="#D4A017" opacity=".5"/>
+        <path d="M48 2L52 6L48 10L44 6Z" fill="#D4A017" opacity=".5"/>
+        <path d="M62 2L66 6L62 10L58 6Z" fill="#D4A017" opacity=".5"/>
+        <path d="M76 2L80 6L76 10L72 6Z" fill="#D4A017" opacity=".5"/>
+        <line x1="0" y1="6" x2="80" y2="6" stroke="#D4A017" stroke-width=".5" opacity=".3"/>
+      </svg>
+    </div>
+    <div class="foot-copy">ИП ЖылдамФикс КЗ · БИН 260311000000</div>
+  </div>
+</footer>
+
+<script>
+let lastOrderNum = '';
+function submitForm(){
+  const n=document.getElementById('fn').value.trim();
+  const p=document.getElementById('fp').value.trim();
+  const c=document.getElementById('fci').value;
+  const d=document.getElementById('fd').value;
+  const prob=document.getElementById('fpr').value.trim();
+  if(!n||!p||!c||!d){alert('Пожалуйста, заполните все обязательные поля.');return}
+  // generate order number
+  const num='ЖФ-2025-'+Math.floor(4900+Math.random()*99);
+  lastOrderNum=num;
+  document.getElementById('fst').textContent='Спасибо, '+n+'! Мы перезвоним на '+p+' в ближайшие 15 минут и приедем в '+c+'.';
+  document.getElementById('fs-ordernum').textContent=num;
+  // inject demo order into tracker with 'enroute' status
+  ORDERS[num]={
+    status:'enroute',
+    device:d,
+    problem:prob||'Ремонт устройства',
+    client:n,
+    address:c,
+    master:{name:'Ерлан Жаксыбеков',rating:'4.97',jobs:'1 240 ремонтов'},
+    eta:14,
+    times:{confirm:currentTime(), enroute:currentTime(2), arrive:null, repair:null, done:null}
+  };
+  document.getElementById('fc').style.display='none';
+  document.getElementById('fs').style.display='block';
+}
+function currentTime(plusMin){
+  const d=new Date(); if(plusMin)d.setMinutes(d.getMinutes()+plusMin);
+  return d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+}
+function trackFromForm(){
+  document.getElementById('order-input').value=lastOrderNum;
+  setTimeout(()=>lookupOrder(),300);
+}
+function resetForm(){
+  document.getElementById('fc').style.display='block';
+  document.getElementById('fs').style.display='none';
+  ['fn','fp','fpr'].forEach(id=>document.getElementById(id).value='');
+  ['fci','fd'].forEach(id=>document.getElementById(id).selectedIndex=0);
+}
+</script>
+</body>
+</html>
